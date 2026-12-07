@@ -1,0 +1,53 @@
+navigation:
+  - page: Accueil
+    path: ./v3/pages/accueil.mdx
+    slug: accueil
+    icon: house
+  - section: Prise en main
+    slug: prise-en-main
+    contents:
+      - page: Démarrer
+        path: ./v3/pages/demarrer.mdx
+        slug: demarrer
+        icon: rocket
+      - page: Authentification
+        path: ./v3/pages/authentification.mdx
+        slug: authentification
+        icon: key
+  - section: Cas d'usage
+    slug: cas-d-usage
+    contents:
+      - page: Envoyer une invitation depuis l'ATS
+        path: ./v3/pages/cas-d-usage/invitation-depuis-ats.mdx
+        slug: invitation-depuis-ats
+        icon: paper-plane
+      - page: Remonter les résultats dans l'ATS
+        path: ./v3/pages/cas-d-usage/resultats-dans-ats.mdx
+        slug: resultats-dans-ats
+        icon: chart-simple
+  - section: Référence API
+    slug: reference-api
+    contents:
+      - api: Invitations
+        api-name: invitations-v3
+        skip-slug: true
+        flattened: true
+      - api: Résultats
+        api-name: resultats-v3
+        skip-slug: true
+        flattened: true
+  - section: Versions
+    slug: versions
+    contents:
+      - page: Versions de l'API
+        path: ./v3/pages/versions.mdx
+        slug: versions-api
+        icon: code-branch
+      - page: Migrer de la v2 à la v3
+        path: ./v3/pages/migration-v2-v3.mdx
+        slug: migration-v2-v3
+        icon: arrow-right-arrow-left
+      - changelog: ./v3/changelog
+        title: Journal des modifications
+        slug: changelog
+        icon: clock-rotate-left

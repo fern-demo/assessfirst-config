@@ -1,0 +1,24 @@
+---
+title: Démarrer
+subtitle: Votre première invitation avec la v2
+description: Envoyer une première invitation avec l'API AssessFirst v2.
+---
+
+Le mock Postman répond avec les exemples du contrat, sans jeton réel.
+
+```bash
+export ASSESSFIRST_BASE_URL="https://623f250a-3383-4149-a32b-d6b8f1dc2267.mock.pstmn.io/v2"
+
+curl -X POST "$ASSESSFIRST_BASE_URL/invitations" \
+  -H "Authorization: Bearer demo" \
+  -H "Content-Type: application/json" \
+  -H "x-mock-response-code: 201" \
+  -d '{
+    "email": "camille.durand@exemple.fr",
+    "tests": ["swipe", "drive", "brain"],
+    "campaignId": "cmp_8f21a",
+    "language": "fr"
+  }'
+```
+
+La réponse `201 Created` renvoie l'invitation `inv_01JD4X7Q` au statut `sent`. L'en-tête `x-mock-response-code` choisit la réponse du contrat que le mock renvoie, y compris les erreurs `400`, `401` et `404`.

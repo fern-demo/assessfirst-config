@@ -1,0 +1,25 @@
+---
+title: Versions de l'API
+subtitle: La v3 remplace la v2
+description: Versionnement de l'API AssessFirst — la v3 remplace la v2.
+---
+
+La version actuelle de l'API AssessFirst est la **v3**. Elle remplace la v2, qui reste disponible le temps de votre migration.
+
+## Version dans l'URL
+
+La version fait partie du chemin de chaque appel :
+
+```text
+https://api.assessfirst.example/v3/invitations
+```
+
+## Passer de la v2 à la v3
+
+- Remplacez le préfixe `/v2` par `/v3` dans l'URL de base de votre intégration.
+- Renommez le champ `tests` en `assessments` (voir [Migrer de la v2 à la v3](/versions/migration-v2-v3)).
+- Vérifiez vos requêtes et réponses par rapport à la [Référence API](/reference-api).
+
+## Journal des modifications
+
+Les nouveautés de chaque version sont publiées dans le [journal des modifications](/versions/changelog).

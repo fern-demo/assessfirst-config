@@ -1,0 +1,7 @@
+servers:
+  - url: https://api.assessfirst.example/v2
+    description: API AssessFirst (une clé d'API par compte)
+    x-fern-server-name: AssessFirst - Production
+  - url: https://623f250a-3383-4149-a32b-d6b8f1dc2267.mock.pstmn.io/v2
+    description: Mock Postman AssessFirst (réponses issues des exemples du contrat)
+    x-fern-server-name: AssessFirst - Mock

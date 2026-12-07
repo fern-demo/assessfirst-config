@@ -1,0 +1,73 @@
+---
+title: Remonter les résultats dans l'ATS
+subtitle: Classer les candidats d'une campagne avec le score d'adéquation
+description: Cas d'usage pas à pas des API Invitations et Résultats AssessFirst v3.
+---
+
+Quand un candidat termine ses évaluations, son invitation passe au statut `completed`. L'**API Résultats** renvoie alors son score d'adéquation et le résumé de chaque évaluation, pour alimenter la fiche candidat de votre ATS.
+
+```bash
+export ASSESSFIRST_BASE_URL="https://api.assessfirst.example/v3"
+export ASSESSFIRST_TOKEN="<jeton>"
+```
+
+<Note>
+Le mock Postman couvre uniquement la v2 (`/v2`). Les exemples v3 ciblent l'URL de votre compte.
+</Note>
+
+## Vue d'ensemble
+
+```mermaid
+sequenceDiagram
+    participant ATS as ATS du client
+    participant Inv as API Invitations v3
+    participant Res as API Résultats v3
+    ATS->>Inv: GET /invitations/{invitationId}
+    Inv-->>ATS: 200 OK (statut completed)
+    ATS->>Res: GET /results?campaignId=cmp_8f21a&minFitScore=70
+    Res-->>ATS: 200 OK (candidats classés)
+    ATS->>Res: GET /results/{resultId}
+    Res-->>ATS: 200 OK (score et résumé SWIPE, DRIVE, BRAIN)
+```
+
+<Steps>
+  <Step title="Vérifier que l'invitation est terminée">
+    ```bash
+    curl "$ASSESSFIRST_BASE_URL/invitations/inv_01JD4X7Q" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+    ```
+
+    Attendez le statut `completed`. Avant, l'API Résultats répond `404`.
+  </Step>
+
+  <Step title="Lister les résultats de la campagne">
+    Gardez les candidats dont le score d'adéquation est d'au moins 70 :
+
+    ```bash
+    curl "$ASSESSFIRST_BASE_URL/results?campaignId=cmp_8f21a&minFitScore=70" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+    ```
+  </Step>
+
+  <Step title="Alimenter la fiche candidat">
+    ```bash
+    curl "$ASSESSFIRST_BASE_URL/results/res_7Q2LM9" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+    ```
+
+    ```json
+    {
+      "id": "res_7Q2LM9",
+      "invitationId": "inv_01JD4X7Q",
+      "campaignId": "cmp_8f21a",
+      "fitScore": 87,
+      "completedAt": "2026-11-24T10:12:00Z",
+      "assessments": [
+        { "type": "swipe", "summary": "Profil orienté relation client et coopération." },
+        { "type": "drive", "summary": "Moteurs : reconnaissance, évolution." },
+        { "type": "brain", "summary": "Raisonnement supérieur à 80 % de la population de référence." }
+      ]
+    }
+    ```
+  </Step>
+</Steps>

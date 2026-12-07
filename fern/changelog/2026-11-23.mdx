@@ -1,0 +1,16 @@
+---
+tags: ["v2", "invitations"]
+---
+
+## API Invitations v2.0.0
+
+Version de l'API **Invitations** documentée depuis le contrat Postman (Spec Hub).
+
+**4 opérations** pour gérer le cycle de vie d'une invitation :
+
+- `POST /invitations` : envoyer une invitation
+- `GET /invitations/{invitationId}` : consulter une invitation
+- `PUT /invitations/{invitationId}` : modifier une invitation
+- `DELETE /invitations/{invitationId}` : annuler une invitation
+
+**Authentification** : chaque appel porte un jeton `Bearer` propre au compte (`Authorization: Bearer <jeton>`).

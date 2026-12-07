@@ -1,0 +1,22 @@
+---
+title: Authentification
+subtitle: Un jeton Bearer par compte AssessFirst
+description: Authentifier les appels à l'API AssessFirst v3 avec le jeton Bearer de votre compte.
+---
+
+Chaque appel à l'API AssessFirst porte le **jeton d'API de votre compte**, dans l'en-tête `Authorization` :
+
+```bash
+curl "https://api.assessfirst.example/v3/invitations" \
+  -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+```
+
+## Bonnes pratiques
+
+- Gardez le jeton côté serveur, dans le coffre de secrets de votre ATS ou de votre SIRH. Ne l'envoyez jamais depuis un navigateur.
+- Utilisez un jeton par intégration, pour pouvoir en révoquer un sans couper les autres.
+- Une requête sans jeton valide reçoit une réponse `401` au format `{ "code": "unauthorized", "message": "..." }`.
+
+<Note>
+Les exemples de ce portail ciblent une URL de démonstration (`api.assessfirst.example`) et un jeton fictif.
+</Note>

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://schema.buildwithfern.dev/docs-yml.json
+
+instances:
+  - url: demo.docs.buildwithfern.com
+title: Portail développeur AssessFirst
+metadata:
+  og:site_name: Portail développeur AssessFirst
+  og:locale: fr_FR
+languages:
+  - fr
+settings:
+  language: fr
+  search-text: Rechercher
+landing-page:
+  page: Bienvenue
+  path: docs/pages/bienvenue.mdx
+  slug: bienvenue
+redirects:
+  - source: "/"
+    destination: "/bienvenue"
+    permanent: false
+layout:
+  searchbar-placement: header
+  page-width: full
+versions:
+  - display-name: v3 (actuelle)
+    path: ./versions/v3.yml
+    slug: v3
+    availability: stable
+  - display-name: v2 (précédente)
+    path: ./versions/v2.yml
+    slug: v2
+    availability: deprecated
+colors:
+  accent-primary:
+    light: "#B8005F"
+    dark: "#FF2F92"
+  background:
+    light: "#FFFFFF"
+    dark: "#0F0F12"
+  border:
+    light: "#E6E6E6"
+    dark: "#26262B"
+theme:
+  page-actions: toolbar
+  footer-nav: minimal
+logo:
+  light: docs/assets/assessfirst-logo-light.svg
+  dark: docs/assets/assessfirst-logo-dark.svg
+  height: 32
+  href: https://www.assessfirst.com
+favicon: docs/assets/assessfirst-favicon.png
+css:
+  - docs/assets/onboarding-theme.css
+  - docs/assets/assessfirst-landing.css
+typography:
+  headingsFont:
+    name: Inter
+  bodyFont:
+    name: Inter
+ai-search: {}

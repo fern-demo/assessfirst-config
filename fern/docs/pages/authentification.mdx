@@ -1,0 +1,14 @@
+---
+title: Authentification
+subtitle: Un jeton Bearer par compte AssessFirst
+description: Authentifier les appels à l'API AssessFirst v2 avec le jeton Bearer de votre compte.
+---
+
+Chaque appel porte le **jeton d'API de votre compte** dans l'en-tête `Authorization` :
+
+```bash
+curl "https://api.assessfirst.example/v2/invitations/inv_01JD4X7Q" \
+  -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+```
+
+Une requête sans jeton valide reçoit une réponse `401` au format `{ "code": "unauthorized", "message": "..." }`.

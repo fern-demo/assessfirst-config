@@ -1,0 +1,84 @@
+---
+title: Envoyer une invitation depuis l'ATS
+subtitle: Inviter un candidat, suivre son avancement, ajuster la date limite
+description: Cas d'usage pas à pas de l'API Invitations AssessFirst v3.
+---
+
+Quand un candidat passe à l'étape « évaluation » dans votre ATS, l'ATS crée l'invitation AssessFirst. Aucun recruteur n'a à ressaisir le candidat ni à relancer les tests à la main.
+
+```bash
+export ASSESSFIRST_BASE_URL="https://api.assessfirst.example/v3"
+export ASSESSFIRST_TOKEN="<jeton>"
+```
+
+<Note>
+Le mock Postman couvre uniquement la v2 (`/v2`). Les exemples v3 ciblent l'URL de votre compte.
+</Note>
+
+## Vue d'ensemble
+
+```mermaid
+sequenceDiagram
+    participant ATS as ATS du client
+    participant Inv as API Invitations v3
+    participant Cand as Candidat
+    ATS->>Inv: POST /invitations (Camille, SWIPE + DRIVE + BRAIN)
+    Inv-->>ATS: 201 Created (statut sent)
+    Inv->>Cand: E-mail avec le lien personnel
+    ATS->>Inv: GET /invitations?campaignId=cmp_8f21a&status=started
+    Inv-->>ATS: 200 OK (candidats en cours)
+    ATS->>Inv: PATCH /invitations/{invitationId} (nouvelle date limite)
+    Inv-->>ATS: 200 OK
+```
+
+<Steps>
+  <Step title="Créer l'invitation">
+    ```bash
+    curl -X POST "$ASSESSFIRST_BASE_URL/invitations" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "email": "camille.durand@exemple.fr",
+        "assessments": ["swipe", "drive", "brain"],
+        "campaignId": "cmp_8f21a",
+        "language": "fr",
+        "expiresAt": "2026-12-15T23:59:59Z"
+      }'
+    ```
+
+    Réponse `201 Created` : l'invitation est au statut `sent` et chaque évaluation à `pending`.
+  </Step>
+
+  <Step title="Suivre la campagne">
+    Listez les candidats de la campagne qui ont commencé leurs évaluations :
+
+    ```bash
+    curl "$ASSESSFIRST_BASE_URL/invitations?campaignId=cmp_8f21a&status=started" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+    ```
+  </Step>
+
+  <Step title="Repousser la date limite">
+    Modifiez uniquement la date limite d'un candidat :
+
+    ```bash
+    curl -X PATCH "$ASSESSFIRST_BASE_URL/invitations/inv_01JD4X7Q" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{ "expiresAt": "2026-12-31T23:59:59Z" }'
+    ```
+  </Step>
+
+  <Step title="Annuler si la candidature est close">
+    ```bash
+    curl -X DELETE "$ASSESSFIRST_BASE_URL/invitations/inv_01JD4X7Q" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+    ```
+
+    Réponse `204 No Content`. Les résultats déjà obtenus sont conservés.
+  </Step>
+</Steps>
+
+## Pour aller plus loin
+
+Une fois l'invitation `completed`, suivez [Remonter les résultats dans l'ATS](/cas-d-usage/resultats-dans-ats).

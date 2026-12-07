@@ -1,0 +1,74 @@
+---
+title: Migrer de la v2 à la v3
+subtitle: Une rupture à traiter, quatre nouveautés à adopter
+description: Guide de migration de l'API AssessFirst v2 vers la v3 — champ assessments, liste des invitations, PATCH et API Résultats.
+---
+
+La v3 conserve les opérations de la v2 sur les invitations. Une seule modification casse la compatibilité : le champ `tests` devient `assessments`. Le reste est un ensemble d'ajouts.
+
+<Steps>
+  <Step title="Changez l'URL de base">
+    ```text
+    https://api.assessfirst.example/v2  →  https://api.assessfirst.example/v3
+    ```
+
+    Votre jeton `Bearer` reste le même.
+  </Step>
+
+  <Step title="Remplacez tests par assessments">
+    Dans vos requêtes, envoyez la liste des évaluations dans `assessments` :
+
+    ```json title="Requête v2 — avant"
+    {
+      "email": "camille.durand@exemple.fr",
+      "tests": ["swipe", "drive", "brain"],
+      "campaignId": "cmp_8f21a"
+    }
+    ```
+
+    ```json title="Requête v3 — après"
+    {
+      "email": "camille.durand@exemple.fr",
+      "assessments": ["swipe", "drive", "brain"],
+      "campaignId": "cmp_8f21a"
+    }
+    ```
+
+    Dans les réponses, `assessments` est une liste d'objets qui donnent l'avancement de chaque évaluation :
+
+    ```json title="Réponse v2 — avant"
+    { "id": "inv_01JD4X7Q", "tests": ["swipe", "drive", "brain"], "status": "started" }
+    ```
+
+    ```json title="Réponse v3 — après"
+    {
+      "id": "inv_01JD4X7Q",
+      "assessments": [
+        { "type": "swipe", "status": "completed" },
+        { "type": "drive", "status": "started" },
+        { "type": "brain", "status": "pending" }
+      ],
+      "status": "started"
+    }
+    ```
+
+    <Warning>
+    Dans les réponses, `assessments` n'est plus une liste de chaînes. Adaptez le code qui lit `tests`.
+    </Warning>
+  </Step>
+
+  <Step title="Adoptez les nouveautés">
+    - **`GET /invitations`** : listez les invitations, avec les filtres `status` et `campaignId` et la pagination `page` / `pageSize`.
+    - **`PATCH /invitations/{invitationId}`** : modifiez uniquement les champs qui changent.
+    - **API Résultats** : lisez le score d'adéquation et le résumé de chaque évaluation. Voir [Remonter les résultats dans l'ATS](/cas-d-usage/resultats-dans-ats).
+  </Step>
+</Steps>
+
+## Récapitulatif
+
+| v2 | v3 |
+|---|---|
+| `https://api.assessfirst.example/v2` | `https://api.assessfirst.example/v3` |
+| `tests` : liste de chaînes | `assessments` : liste d'objets `{ type, status }` |
+| `POST`, `GET`, `PUT`, `DELETE` sur une invitation | Les mêmes, plus `GET /invitations` et `PATCH /invitations/{invitationId}` |
+| — | API Résultats : `/results` |

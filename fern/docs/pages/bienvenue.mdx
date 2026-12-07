@@ -1,0 +1,132 @@
+---
+title: Portail développeur AssessFirst
+description: Branchez AssessFirst à votre ATS ou à votre SIRH grâce aux API Invitations et Résultats v3 — guides, cas d'usage et référence API.
+layout: custom
+hide-feedback: true
+---
+
+<div className="assessfirst-landing">
+
+<section className="assessfirst-hero">
+  <div className="assessfirst-hero-text">
+    <span className="assessfirst-eyebrow">API v3</span>
+    <h1 className="assessfirst-hero-title">L'évaluation prédictive des talents, intégrée à vos outils de recrutement</h1>
+    <p className="assessfirst-hero-subtitle">
+      AssessFirst combine sciences comportementales et intelligence artificielle pour prédire la réussite, l'engagement et la compatibilité des talents. Les API Invitations et Résultats v3 mettent cette intelligence dans votre ATS ou votre SIRH : vos recruteurs invitent, suivent et comparent sans changer d'outil.
+    </p>
+    <ButtonGroup>
+      <Button intent="primary" large rightIcon="arrow-right" href="/prise-en-main/demarrer">Commencer</Button>
+      <Button outlined large icon="code" href="/reference-api">Référence API</Button>
+    </ButtonGroup>
+  </div>
+  <div className="assessfirst-hero-visual">
+    <img src="../assets/assessfirst-hero.webp" alt="La plateforme AssessFirst affichée sur un ordinateur portable et sur un téléphone mobile" />
+  </div>
+</section>
+
+<section className="assessfirst-proof" aria-label="AssessFirst en chiffres">
+  <div className="assessfirst-proof-stats">
+    <div className="assessfirst-stat">
+      <span className="assessfirst-stat-value">Plus de 3 500</span>
+      <span className="assessfirst-stat-label">entreprises nous font confiance</span>
+    </div>
+    <div className="assessfirst-stat">
+      <span className="assessfirst-stat-value">Plus de 35</span>
+      <span className="assessfirst-stat-label">intégrations natives avec des outils RH</span>
+    </div>
+    <div className="assessfirst-stat">
+      <span className="assessfirst-stat-value">4,9 sur G2</span>
+      <span className="assessfirst-stat-label">plus de 3 000 avis</span>
+    </div>
+  </div>
+  <div className="assessfirst-proof-sectors">
+    <span className="assessfirst-proof-caption">Se connecte à votre ATS et à votre SIRH, par exemple</span>
+    <ul className="assessfirst-sectors">
+      <li>Greenhouse</li>
+      <li>SmartRecruiters</li>
+      <li>Workday</li>
+      <li>Teamtailor</li>
+      <li>SAP SuccessFactors</li>
+    </ul>
+  </div>
+</section>
+
+<section className="assessfirst-section">
+  <h2 className="assessfirst-section-title">Pourquoi l'API AssessFirst</h2>
+  <p className="assessfirst-section-subtitle">
+    Vos recruteurs gagnent du temps quand l'invitation part toute seule et que le résultat revient dans la fiche candidat. L'API ouvre ces deux gestes à votre ATS, à votre SIRH et à ceux de vos partenaires.
+  </p>
+  <CardGroup cols={2}>
+    <Card title="Des invitations sans ressaisie" icon="paper-plane" href="/cas-d-usage/invitation-depuis-ats">
+      Quand un candidat passe à l'étape suivante dans l'ATS, l'invitation SWIPE, DRIVE et BRAIN part automatiquement, dans sa langue.
+    </Card>
+    <Card title="Les résultats dans la fiche candidat" icon="chart-simple" href="/cas-d-usage/resultats-dans-ats">
+      Le score d'adéquation et le résumé de chaque évaluation remontent dans l'outil de vos recruteurs, prêts à comparer les candidats d'une campagne.
+    </Card>
+    <Card title="Deux contrats OpenAPI v3" icon="file-code" href="/reference-api">
+      Les API Invitations et Résultats sont décrites par leurs contrats OpenAPI. Vos équipes et vos partenaires partent d'une référence unique et à jour.
+    </Card>
+    <Card title="Un jeton par compte" icon="key" href="/prise-en-main/authentification">
+      Chaque compte client appelle l'API avec son propre jeton. Ses candidats restent cloisonnés et conformes à vos exigences RGPD.
+    </Card>
+  </CardGroup>
+</section>
+
+<section className="assessfirst-section">
+  <h2 className="assessfirst-section-title">Votre premier appel</h2>
+  <p className="assessfirst-section-subtitle">
+    Envoyez une invitation à un candidat avec l'API Invitations v3. Les exemples v3 ciblent l'URL de votre compte : le mock Postman couvre uniquement la v2 (`/v2`).
+  </p>
+  <div className="assessfirst-showcase">
+    <div className="assessfirst-showcase-request">
+
+```bash Requête
+curl -X POST "https://api.assessfirst.example/v3/invitations" \
+  -H "Authorization: Bearer $ASSESSFIRST_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "camille.durand@exemple.fr",
+    "firstName": "Camille",
+    "lastName": "Durand",
+    "assessments": ["swipe", "drive", "brain"],
+    "campaignId": "cmp_8f21a",
+    "language": "fr"
+  }'
+```
+
+    </div>
+    <div className="assessfirst-json-card">
+      <div className="assessfirst-json-header">
+        <span className="assessfirst-json-dots" aria-hidden="true"><span /><span /><span /></span>
+        <span className="assessfirst-json-title">Réponse</span>
+        <span className="assessfirst-json-status">201 Created</span>
+      </div>
+      <div className="assessfirst-json-body">
+        <span className="assessfirst-json-line"><span className="assessfirst-json-punc">{"{"}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"id"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"inv_01JD4X7R"'}</span><span className="assessfirst-json-punc">{","}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"email"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"camille.durand@exemple.fr"'}</span><span className="assessfirst-json-punc">{","}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"campaignId"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"cmp_8f21a"'}</span><span className="assessfirst-json-punc">{","}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"language"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"fr"'}</span><span className="assessfirst-json-punc">{","}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"assessments"'}</span><span className="assessfirst-json-punc">{": ["}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent-2"><span className="assessfirst-json-punc">{"{ "}</span><span className="assessfirst-json-key">{'"type"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"swipe"'}</span><span className="assessfirst-json-punc">{", "}</span><span className="assessfirst-json-key">{'"status"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"pending"'}</span><span className="assessfirst-json-punc">{" },"}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent-2"><span className="assessfirst-json-punc">{"{ "}</span><span className="assessfirst-json-key">{'"type"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"drive"'}</span><span className="assessfirst-json-punc">{", "}</span><span className="assessfirst-json-key">{'"status"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"pending"'}</span><span className="assessfirst-json-punc">{" },"}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent-2"><span className="assessfirst-json-punc">{"{ "}</span><span className="assessfirst-json-key">{'"type"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"brain"'}</span><span className="assessfirst-json-punc">{", "}</span><span className="assessfirst-json-key">{'"status"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"pending"'}</span><span className="assessfirst-json-punc">{" }"}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-punc">{"],"}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"status"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"sent"'}</span><span className="assessfirst-json-punc">{","}</span></span>
+        <span className="assessfirst-json-line assessfirst-json-indent"><span className="assessfirst-json-key">{'"createdAt"'}</span><span className="assessfirst-json-punc">{": "}</span><span className="assessfirst-json-str">{'"2026-11-23T15:30:00Z"'}</span></span>
+        <span className="assessfirst-json-line"><span className="assessfirst-json-punc">{"}"}</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section className="assessfirst-cta">
+  <h2 className="assessfirst-cta-title">Connectez AssessFirst à vos outils dès aujourd'hui</h2>
+  <p className="assessfirst-cta-subtitle">Obtenez un jeton pour votre compte, envoyez votre première invitation en cinq minutes, puis remontez les résultats dans votre ATS.</p>
+  <ButtonGroup>
+    <Button intent="primary" large rightIcon="arrow-right" href="/prise-en-main/demarrer">Démarrer</Button>
+    <Button outlined large icon="paper-plane" href="/cas-d-usage/invitation-depuis-ats">Voir le cas d'usage</Button>
+  </ButtonGroup>
+</section>
+
+</div>

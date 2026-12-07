@@ -1,0 +1,28 @@
+---
+title: Cycle de vie d'une invitation
+subtitle: Créer, consulter, modifier puis annuler une invitation
+description: Cas d'usage pas à pas de l'API Invitations AssessFirst v2.
+---
+
+```mermaid
+sequenceDiagram
+    participant ATS as ATS du client
+    participant Inv as API Invitations v2
+    ATS->>Inv: POST /invitations
+    Inv-->>ATS: 201 Created (statut sent)
+    ATS->>Inv: GET /invitations/{invitationId}
+    Inv-->>ATS: 200 OK (statut started)
+    ATS->>Inv: PUT /invitations/{invitationId}
+    Inv-->>ATS: 200 OK
+    ATS->>Inv: DELETE /invitations/{invitationId}
+    Inv-->>ATS: 204 No Content
+```
+
+<Steps>
+  <Step title="Créer">`POST /invitations` avec l'adresse e-mail, la liste `tests` et la campagne. Réponse `201 Created`.</Step>
+  <Step title="Consulter">`GET /invitations/inv_01JD4X7Q` renvoie l'invitation et son statut : `sent`, `started`, `completed` ou `expired`.</Step>
+  <Step title="Modifier">`PUT /invitations/inv_01JD4X7Q` change la date limite, la langue ou la liste des évaluations.</Step>
+  <Step title="Annuler">`DELETE /invitations/inv_01JD4X7Q` répond `204 No Content` et le lien du candidat cesse de fonctionner.</Step>
+</Steps>
+
+Chaque erreur (`400`, `401`, `404`) est documentée dans la [Référence API](/v2/reference-api).

@@ -1,0 +1,50 @@
+---
+title: Démarrer
+subtitle: De zéro à votre première invitation en cinq minutes
+description: Envoyer une première invitation avec l'API AssessFirst v3.
+---
+
+<Steps>
+  <Step title="Obtenez votre jeton">
+    Demandez le jeton d'API de votre compte à votre contact AssessFirst, puis stockez-le dans une variable d'environnement :
+
+    ```bash
+    export ASSESSFIRST_BASE_URL="https://api.assessfirst.example/v3"
+    export ASSESSFIRST_TOKEN="<jeton>"
+    ```
+  </Step>
+
+  <Step title="Envoyez une invitation">
+    Invitez Camille Durand à passer les trois évaluations, dans le cadre de la campagne `cmp_8f21a` :
+
+    ```bash
+    curl -X POST "$ASSESSFIRST_BASE_URL/invitations" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "email": "camille.durand@exemple.fr",
+        "firstName": "Camille",
+        "lastName": "Durand",
+        "assessments": ["swipe", "drive", "brain"],
+        "campaignId": "cmp_8f21a",
+        "language": "fr"
+      }'
+    ```
+
+    La réponse `201 Created` renvoie l'identifiant de l'invitation (`inv_01JD4X7Q`) et son statut `sent`.
+  </Step>
+
+  <Step title="Suivez son avancement">
+    ```bash
+    curl "$ASSESSFIRST_BASE_URL/invitations/inv_01JD4X7Q" \
+      -H "Authorization: Bearer $ASSESSFIRST_TOKEN"
+    ```
+
+    Le statut passe de `sent` à `started`, puis à `completed`. Les résultats sont alors disponibles dans l'API Résultats.
+  </Step>
+</Steps>
+
+## Et ensuite
+
+- Suivez le cas d'usage [Envoyer une invitation depuis l'ATS](/cas-d-usage/invitation-depuis-ats).
+- Parcourez la [Référence API](/reference-api).

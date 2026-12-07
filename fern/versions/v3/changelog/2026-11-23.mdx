@@ -1,0 +1,30 @@
+---
+tags: ["v3", "v2", "invitations", "résultats"]
+---
+
+## API AssessFirst v3.0.0
+
+La **v3** remplace la v2. Elle ajoute l'**API Résultats** et fait évoluer l'API Invitations.
+
+**Nouveautés**
+
+- **API Résultats** : lister les résultats (`GET /results`) et consulter un résultat (`GET /results/{resultId}`), avec le score d'adéquation et le résumé de chaque évaluation.
+- `GET /invitations` : liste paginée, avec les filtres `status` et `campaignId`.
+- `PATCH /invitations/{invitationId}` : mise à jour partielle, à côté de `PUT`.
+
+**Rupture**
+
+- Le champ `tests` est remplacé par `assessments`, une liste d'objets `{ type, status }`.
+
+Voir le guide [Migrer de la v2 à la v3](/versions/migration-v2-v3) et la [Référence API](/reference-api).
+
+## API Invitations v2.0.0
+
+Première version publiée sur ce portail de l'API **Invitations**.
+
+- `POST /invitations` : envoyer une invitation
+- `GET /invitations/{invitationId}` : consulter une invitation
+- `PUT /invitations/{invitationId}` : modifier une invitation
+- `DELETE /invitations/{invitationId}` : annuler une invitation
+
+Voir la [Référence API v2](/v2/reference-api).

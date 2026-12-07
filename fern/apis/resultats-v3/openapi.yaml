@@ -1,0 +1,186 @@
+openapi: 3.0.3
+info:
+  title: API AssessFirst - Résultats
+  version: 3.0.0
+  description: |
+    # API AssessFirst - Résultats (v3)
+
+    L'API **Résultats** renvoie à votre ATS ou à votre SIRH les résultats d'une invitation terminée : le score d'adéquation au poste et le détail de chaque évaluation (**SWIPE**, **DRIVE**, **BRAIN**). Vos recruteurs retrouvent l'information dans l'outil qu'ils utilisent déjà, sans ouvrir la plateforme.
+
+    Un résultat n'existe qu'une fois l'invitation au statut `completed` (voir l'API Invitations).
+
+    ## Authentification
+    Chaque appel porte un jeton d'API de votre compte : `Authorization: Bearer <token>`.
+servers:
+  - url: https://api.assessfirst.example/v3
+    description: API AssessFirst (une clé d'API par compte)
+    x-fern-server-name: AssessFirst - Instance
+security:
+  - bearerAuth: []
+tags:
+  - name: Resultats
+    description: |
+      Résultats d'évaluation d'une personne : score d'adéquation à une campagne et détail par évaluation.
+paths:
+  /results:
+    get:
+      tags: [Resultats]
+      operationId: listResults
+      summary: Lister les résultats
+      description: |
+        Renvoie les résultats des invitations terminées, du plus récent au plus ancien. Filtrez par `campaignId` pour classer les candidats d'une campagne.
+      parameters:
+        - name: campaignId
+          in: query
+          required: false
+          description: Ne renvoie que les résultats de cette campagne.
+          schema:
+            type: string
+        - name: minFitScore
+          in: query
+          required: false
+          description: Score d'adéquation minimal, de 0 à 100.
+          schema:
+            type: integer
+        - name: page
+          in: query
+          required: false
+          description: Numéro de page, à partir de 1.
+          schema:
+            type: integer
+            default: 1
+      responses:
+        '200':
+          description: Une page de résultats.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    description: Résultats de la page.
+                    items:
+                      $ref: '#/components/schemas/Result'
+                  page:
+                    type: integer
+                    description: Numéro de la page.
+                  total:
+                    type: integer
+                    description: Nombre total de résultats.
+              example:
+                items:
+                  - id: res_7Q2LM9
+                    invitationId: inv_01JD4X7Q
+                    campaignId: cmp_8f21a
+                    fitScore: 87
+                    completedAt: "2026-11-24T10:12:00Z"
+                    assessments:
+                      - { type: swipe, summary: "Profil orienté relation client et coopération." }
+                      - { type: drive, summary: "Moteurs : reconnaissance, évolution." }
+                      - { type: brain, summary: "Raisonnement supérieur à 80 % de la population de référence." }
+                page: 1
+                total: 1
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /results/{resultId}:
+    get:
+      tags: [Resultats]
+      operationId: getResult
+      summary: Consulter un résultat
+      description: |
+        Renvoie le résultat d'une personne : score d'adéquation et résumé de chaque évaluation. À utiliser pour alimenter la fiche candidat de votre ATS.
+      parameters:
+        - name: resultId
+          in: path
+          required: true
+          description: Identifiant du résultat.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Le résultat demandé.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+              example:
+                id: res_7Q2LM9
+                invitationId: inv_01JD4X7Q
+                campaignId: cmp_8f21a
+                fitScore: 87
+                completedAt: "2026-11-24T10:12:00Z"
+                assessments:
+                  - { type: swipe, summary: "Profil orienté relation client et coopération." }
+                  - { type: drive, summary: "Moteurs : reconnaissance, évolution." }
+                  - { type: brain, summary: "Raisonnement supérieur à 80 % de la population de référence." }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Résultat introuvable, ou invitation pas encore terminée.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: result_not_found
+                message: "Aucun résultat pour 'res_7Q2LM9' : l'invitation n'est pas terminée."
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Jeton d'API de votre compte AssessFirst.
+  responses:
+    Unauthorized:
+      description: Jeton d'API absent, invalide ou expiré.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unauthorized
+            message: Jeton d'API absent ou invalide.
+  schemas:
+    Result:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identifiant du résultat.
+        invitationId:
+          type: string
+          description: Invitation à l'origine du résultat.
+        campaignId:
+          type: string
+          description: Campagne de rattachement.
+        fitScore:
+          type: integer
+          description: Score d'adéquation à la campagne, de 0 à 100.
+        completedAt:
+          type: string
+          format: date-time
+          description: Date de fin des évaluations.
+        assessments:
+          type: array
+          description: Résumé de chaque évaluation passée.
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                description: Évaluation (`swipe`, `drive` ou `brain`).
+                enum: [swipe, drive, brain]
+              summary:
+                type: string
+                description: Résumé lisible du résultat.
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Code d'erreur stable, lisible par une machine.
+        message:
+          type: string
+          description: Explication destinée au développeur.

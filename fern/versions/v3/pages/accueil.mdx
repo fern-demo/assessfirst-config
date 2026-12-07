@@ -1,0 +1,35 @@
+---
+title: Portail développeur AssessFirst
+subtitle: Branchez AssessFirst à votre ATS ou à votre SIRH grâce aux API Invitations et Résultats v3
+description: Documentation de l'API AssessFirst v3 pour les équipes AssessFirst, les clients et les éditeurs d'ATS et de SIRH partenaires.
+layout: overview
+hide-toc: true
+---
+
+L'API AssessFirst relie la plateforme d'évaluation prédictive des talents aux outils de recrutement qui gravitent autour : ATS, SIRH, portails de candidature. La v3 propose deux API :
+
+- l'**API Invitations**, pour envoyer, suivre, modifier et annuler les invitations aux évaluations **SWIPE** (personnalité), **DRIVE** (motivations) et **BRAIN** (raisonnement) ;
+- l'**API Résultats**, pour récupérer le score d'adéquation et le résumé de chaque évaluation une fois l'invitation terminée.
+
+Chaque compte client dispose de **son propre jeton d'API**.
+
+<CardGroup cols={3}>
+  <Card title="Démarrer" icon="rocket" href="/prise-en-main/demarrer">
+    Obtenez un jeton et envoyez votre première invitation en quelques minutes.
+  </Card>
+  <Card title="Authentification" icon="key" href="/prise-en-main/authentification">
+    Authentifiez chaque appel avec le jeton `Bearer` de votre compte.
+  </Card>
+  <Card title="Envoyer une invitation depuis l'ATS" icon="paper-plane" href="/cas-d-usage/invitation-depuis-ats">
+    Créez, suivez et modifiez une invitation.
+  </Card>
+  <Card title="Remonter les résultats" icon="chart-simple" href="/cas-d-usage/resultats-dans-ats">
+    Lisez les résultats d'une campagne et alimentez la fiche candidat.
+  </Card>
+  <Card title="Référence API" icon="code" href="/reference-api">
+    Consultez les opérations des API Invitations et Résultats.
+  </Card>
+  <Card title="Migrer de la v2 à la v3" icon="arrow-right-arrow-left" href="/versions/migration-v2-v3">
+    La v3 remplace la v2 : retrouvez les changements et le guide de migration.
+  </Card>
+</CardGroup>

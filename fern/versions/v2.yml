@@ -1,0 +1,38 @@
+navigation:
+  - page: Accueil
+    path: ../docs/pages/accueil.mdx
+    slug: accueil
+    icon: house
+  - section: Prise en main
+    slug: prise-en-main
+    contents:
+      - page: Démarrer
+        path: ../docs/pages/demarrer.mdx
+        slug: demarrer
+        icon: rocket
+      - page: Authentification
+        path: ../docs/pages/authentification.mdx
+        slug: authentification
+        icon: key
+  - section: Cas d'usage
+    slug: cas-d-usage
+    contents:
+      - page: Cycle de vie d'une invitation
+        path: ../docs/pages/cas-d-usage/cycle-de-vie-invitation.mdx
+        slug: cycle-de-vie-invitation
+        icon: arrows-rotate
+  - api: Référence API
+    api-name: invitations-v2
+    slug: reference-api
+    flattened: false
+  - section: Versions
+    slug: versions
+    contents:
+      - page: Versions de l'API
+        path: ../docs/pages/versions.mdx
+        slug: versions-api
+        icon: code-branch
+      - changelog: ../changelog
+        title: Journal des modifications
+        slug: changelog
+        icon: clock-rotate-left

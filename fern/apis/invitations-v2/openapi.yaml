@@ -1,0 +1,311 @@
+openapi: 3.0.3
+info:
+  title: API AssessFirst - Invitations
+  version: 2.0.0
+  description: |
+    ![AssessFirst](https://wsrv.nl/?url=cdn.prod.website-files.com/68c17e270993fcea3eb51458/68c7d0a43977a2ff657c871f_logo-dark.svg&output=png&w=240)
+
+    # API AssessFirst
+
+    L'API AssessFirst relie votre ATS ou votre SIRH à la plateforme d'évaluation prédictive des talents : vos recruteurs n'ont plus à ressaisir les candidats ni à relancer les tests à la main.
+
+    Cette référence couvre la ressource **Invitation** : envoyer à un candidat ou à un collaborateur une invitation à passer les évaluations AssessFirst (**SWIPE** personnalité, **DRIVE** motivations, **BRAIN** raisonnement), la consulter, la modifier ou l'annuler.
+
+    ## Authentification
+    Toutes les requêtes portent un jeton d'API de votre compte AssessFirst : `Authorization: Bearer <token>`.
+
+    ## Bon à savoir
+    - Les dates sont au format ISO 8601, en UTC.
+    - Les erreurs suivent le format `{ "code", "message" }` et sont documentées pour chaque opération.
+    - Les résultats d'évaluation se récupèrent une fois l'invitation au statut `completed`.
+  contact:
+    name: Support développeurs AssessFirst
+    url: https://help.assessfirst.com
+servers:
+  - url: https://api.assessfirst.example/v2
+    description: API AssessFirst (démo, servie par le mock Postman)
+tags:
+  - name: Invitations
+    description: |
+      Invitations à passer les évaluations AssessFirst. Une invitation relie une personne (candidat ou collaborateur), un ensemble d'évaluations et, si besoin, une campagne de recrutement ou un groupe.
+security:
+  - bearerAuth: []
+paths:
+  /invitations:
+    post:
+      tags: [Invitations]
+      operationId: createInvitation
+      summary: Envoyer une invitation
+      description: |
+        Envoie à une personne une invitation à passer des évaluations AssessFirst. Le lien personnel est envoyé par e-mail dans la langue indiquée, depuis votre ATS ou SIRH, sans action d'un recruteur.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationCreate'
+            example:
+              email: camille.durand@exemple.fr
+              firstName: Camille
+              lastName: Durand
+              tests: [swipe, drive, brain]
+              campaignId: cmp_8f21a
+              language: fr
+              expiresAt: "2026-12-15T23:59:59Z"
+      responses:
+        '201':
+          description: Invitation créée et e-mail envoyé au candidat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+              example:
+                id: inv_01JD4X7Q
+                email: camille.durand@exemple.fr
+                firstName: Camille
+                lastName: Durand
+                tests: [swipe, drive, brain]
+                campaignId: cmp_8f21a
+                language: fr
+                status: sent
+                createdAt: "2026-11-23T15:30:00Z"
+                expiresAt: "2026-12-15T23:59:59Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /invitations/{invitationId}:
+    parameters:
+      - $ref: '#/components/parameters/invitationId'
+    get:
+      tags: [Invitations]
+      operationId: getInvitation
+      summary: Consulter une invitation
+      description: |
+        Retourne l'invitation et son statut (`sent`, `started`, `completed`, `expired`). Utile pour savoir si un candidat a terminé ses évaluations avant de récupérer ses résultats.
+      responses:
+        '200':
+          description: L'invitation demandée.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+              example:
+                id: inv_01JD4X7Q
+                email: camille.durand@exemple.fr
+                firstName: Camille
+                lastName: Durand
+                tests: [swipe, drive, brain]
+                campaignId: cmp_8f21a
+                language: fr
+                status: started
+                createdAt: "2026-11-23T15:30:00Z"
+                expiresAt: "2026-12-15T23:59:59Z"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Invitations]
+      operationId: updateInvitation
+      summary: Modifier une invitation
+      description: |
+        Modifie une invitation qui n'est pas encore terminée : date d'expiration, langue ou liste des évaluations. Le candidat reçoit un nouveau lien si la liste des évaluations change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationUpdate'
+            example:
+              tests: [swipe, drive]
+              language: en
+              expiresAt: "2026-12-31T23:59:59Z"
+      responses:
+        '200':
+          description: Invitation mise à jour.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+              example:
+                id: inv_01JD4X7Q
+                email: camille.durand@exemple.fr
+                firstName: Camille
+                lastName: Durand
+                tests: [swipe, drive]
+                campaignId: cmp_8f21a
+                language: en
+                status: sent
+                createdAt: "2026-11-23T15:30:00Z"
+                expiresAt: "2026-12-31T23:59:59Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Invitations]
+      operationId: deleteInvitation
+      summary: Annuler une invitation
+      description: |
+        Annule une invitation, par exemple quand la candidature est clôturée dans l'ATS. Le lien envoyé au candidat cesse de fonctionner. Les résultats déjà obtenus sont conservés.
+      responses:
+        '204':
+          description: Invitation annulée.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Jeton d'API de votre compte AssessFirst.
+  parameters:
+    invitationId:
+      name: invitationId
+      in: path
+      required: true
+      description: Identifiant de l'invitation, renvoyé à sa création.
+      schema:
+        type: string
+        example: inv_01JD4X7Q
+  responses:
+    BadRequest:
+      description: Requête invalide (champ manquant, évaluation inconnue ou date passée).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_request
+            message: "Le champ 'tests' contient une évaluation inconnue : 'foo'."
+    Unauthorized:
+      description: Jeton d'API absent, invalide ou expiré.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unauthorized
+            message: Jeton d'API absent ou invalide.
+    NotFound:
+      description: Invitation introuvable.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invitation_not_found
+            message: "Aucune invitation avec l'identifiant 'inv_01JD4X7Q'."
+  schemas:
+    InvitationCreate:
+      type: object
+      required: [email, tests]
+      properties:
+        email:
+          type: string
+          format: email
+          description: Adresse e-mail de la personne invitée.
+          example: camille.durand@exemple.fr
+        firstName:
+          type: string
+          description: Prénom.
+          example: Camille
+        lastName:
+          type: string
+          description: Nom.
+          example: Durand
+        tests:
+          type: array
+          description: Évaluations à passer.
+          items:
+            $ref: '#/components/schemas/Test'
+          example: [swipe, drive, brain]
+        campaignId:
+          type: string
+          description: Campagne de recrutement ou groupe auquel rattacher la personne.
+          example: cmp_8f21a
+        language:
+          type: string
+          description: Langue de l'invitation et des évaluations.
+          enum: [fr, en, de, nl, es, it, pt]
+          default: fr
+        expiresAt:
+          type: string
+          format: date-time
+          description: Date limite pour passer les évaluations.
+          example: "2026-12-15T23:59:59Z"
+    InvitationUpdate:
+      type: object
+      properties:
+        tests:
+          type: array
+          description: Nouvelle liste d'évaluations.
+          items:
+            $ref: '#/components/schemas/Test'
+        language:
+          type: string
+          description: Nouvelle langue.
+          enum: [fr, en, de, nl, es, it, pt]
+        expiresAt:
+          type: string
+          format: date-time
+          description: Nouvelle date limite.
+    Invitation:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identifiant de l'invitation.
+          example: inv_01JD4X7Q
+        email:
+          type: string
+          format: email
+          description: Adresse e-mail de la personne invitée.
+        firstName:
+          type: string
+          description: Prénom.
+        lastName:
+          type: string
+          description: Nom.
+        tests:
+          type: array
+          description: Évaluations à passer.
+          items:
+            $ref: '#/components/schemas/Test'
+        campaignId:
+          type: string
+          description: Campagne ou groupe de rattachement.
+        language:
+          type: string
+          description: Langue de l'invitation.
+        status:
+          type: string
+          description: Avancement de l'invitation.
+          enum: [sent, started, completed, expired]
+        createdAt:
+          type: string
+          format: date-time
+          description: Date d'envoi.
+        expiresAt:
+          type: string
+          format: date-time
+          description: Date limite.
+    Test:
+      type: string
+      description: "Évaluation AssessFirst : `swipe` (personnalité), `drive` (motivations), `brain` (raisonnement)."
+      enum: [swipe, drive, brain]
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Code d'erreur stable, lisible par une machine.
+        message:
+          type: string
+          description: Explication en français, destinée au développeur.

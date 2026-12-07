@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://schema.buildwithfern.dev/generators-yml.json
+
+# Python SDK for the v3 APIs (Invitations + Résultats).
+# fern generate --api python-sdk --group python-sdk
+api:
+  specs:
+    - openapi: ../invitations-v3/openapi.yaml
+    - openapi: ../resultats-v3/openapi.yaml
+
+default-group: python-sdk
+groups:
+  python-sdk:
+    generators:
+      - name: fernapi/fern-python-sdk
+        version: 5.43.2
+        output:
+          location: pypi
+          package-name: assessfirst
+        github:
+          repository: fern-demo/assessfirst-python-sdk
+          mode: push
+          branch: main
+        config:
+          client_class_name: AssessFirst
+  python-sdk-local:
+    generators:
+      - name: fernapi/fern-python-sdk
+        version: 5.43.2
+        output:
+          location: local-file-system
+          path: ../../../.preview/python-sdk
+        config:
+          client_class_name: AssessFirst
+          package_name: assessfirst

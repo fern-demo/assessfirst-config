@@ -28,4 +28,5 @@ jobs:
       - name: Generate Python SDK
         env:
           FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          FERN_USE_SDK_GEN_API: "true"
         run: fern generate --api python-sdk --group python-sdk --log-level debug

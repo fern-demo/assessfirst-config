@@ -18,8 +18,7 @@ groups:
           package-name: assessfirst
         github:
           repository: fern-demo/assessfirst-python-sdk
-          mode: push
-          branch: main
+          mode: pull-request
         config:
           client_class_name: AssessFirst
   python-sdk-local:
